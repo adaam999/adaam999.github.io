@@ -3,8 +3,8 @@ body {
 }
 
 h1 {
-    background-color: rgb(172, 226, 47);
-    color: rgb(60, 247, 231);
+    background-color: rgb(185, 140, 236);
+    color: rgb(174, 235, 230);
     border: 2px solid black;
     text-align: center;
 }
@@ -15,5 +15,14 @@ ul {
 
 li {
     display: inline-block;
-    margin: 0 10px;
+    border: 2px solid black;
+}
+
+img{
+    border: 10px solid black;
+    border-radius: 10px;
+    box-shadow: 10px 10px 5px grey;
+}
+#content{
+        text-align: center;
 }

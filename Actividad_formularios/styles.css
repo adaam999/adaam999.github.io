@@ -1,0 +1,12 @@
+body {
+    background-color: #f7bebe;
+}
+ul {
+    text-align: center;
+
+}
+
+li {
+    display: inline-block;
+    border: 2px solid black;
+}
