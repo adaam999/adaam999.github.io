@@ -1,0 +1,19 @@
+body {
+    background-color: #c9c6c6;
+}
+
+h1 {
+    background-color: rgb(172, 226, 47);
+    color: rgb(60, 247, 231);
+    border: 2px solid black;
+    text-align: center;
+}
+
+ul {
+    text-align: center;
+}
+
+li {
+    display: inline-block;
+    margin: 0 10px;
+}
