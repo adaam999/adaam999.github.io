@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chuleta - Markdown, HTML y CSS</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #eef2f7; --paper: #fff; --text: #202938;
+  --muted: #64748b; --accent: #2457a6; --border: #d8e0eb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; line-height: 1.65; }
+.topbar { position: sticky; top: 0; z-index: 5; background: #172b4d; color: white;
+  padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; box-shadow: 0 2px 10px #0002; }
+.topbar strong { font-size: 15px; } .topbar span { color: #dbeafe; font-size: 13px; }
+main { width: min(1050px, calc(100% - 28px)); margin: 24px auto 60px;
+  padding: clamp(20px, 4vw, 48px); background: var(--paper);
+  border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 8px 30px #1e293b12; }
+h1,h2,h3,h4 { color: var(--accent); line-height: 1.25; }
+h1 { font-size: clamp(28px,4vw,38px); margin-top: 0; }
+h2 { margin-top: 2.1em; padding-bottom: 8px; border-bottom: 2px solid #dbeafe; }
+h3 { margin-top: 1.6em; }
+a { color: #1d5fc1; }
+code { background: #e8edf4; color: #7a1745; padding: 2px 5px; border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em;
+  text-decoration: none !important; border: 0; }
+pre { overflow-x: auto; padding: 17px 19px; border-radius: 9px;
+  background: #f1f4f8; color: #172033; border: 1px solid #cbd5e1;
+  line-height: 1.6; tab-size: 2; text-decoration: none; }
+pre code { background: transparent; color: #172033; padding: 0; font-size: .92em; }
+pre, pre *, code { text-decoration: none !important; }
+.html-preview { margin: -5px 0 24px; border: 1px solid #b9cce5; border-radius: 10px;
+  overflow: hidden; background: #fff; }
+.preview-heading { padding: 8px 13px; background: #eaf2ff; color: #244875;
+  font-size: 13px; font-weight: 700; border-bottom: 1px solid #cbdcf3; }
+.preview-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #3b82f6; margin-right: 7px; }
+.preview-content { padding: 16px; color: #202938; background: white; overflow-x: auto; }
+.preview-content h1,.preview-content h2,.preview-content h3 { color: #202938; }
+.preview-content table { border-collapse: collapse; margin: 10px 0; width: auto; max-width: 100%; }
+.preview-content th,.preview-content td { border: 1px solid #9ca3af; padding: 7px 10px; text-align: left; }
+.preview-content th { background: #e8f0fc; }
+.preview-content input,.preview-content select,.preview-content textarea { margin: 3px; }
+.preview-content button { padding: 5px 12px; cursor: default; }
+.preview-content fieldset { margin: 8px 0; border: 1px solid #9ca3af; }
+.preview-content img { max-width: 100%; }
+blockquote { margin: 18px 0; padding: 10px 18px; border-left: 4px solid #60a5fa;
+  background: #eff6ff; color: #334155; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; display: block; overflow-x: auto; }
+th,td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+th { background: #e8f0fc; color: #1e3a68; }
+tr:nth-child(even) td { background: #f8fafc; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+@media(max-width:650px) { main { width:100%; margin:0; border-radius:0; padding:20px 16px; }
+.topbar span { display:none; } }
+@media print { body { background:white; } .topbar { position:static; background:white; color:black; }
+main { width:100%; margin:0; border:0; box-shadow:none; } pre { white-space:pre-wrap; } }
+</style>
+</head>
+<body>
+<ul>
+  <a href="../index.html">Volver a la página principal</a>
+</ul>  
+<header class="topbar"><strong>Chuleta · Markdown, HTML y CSS</strong>
+<span>Ctrl + F para buscar · Los ejemplos HTML incluyen su resultado visual</span></header>
+<main><h1>Guia de estudio: Markdown, HTML y CSS</h1>
+<p>Resumen de los documentos UD 2.0, UD 3.1, UD 3.2, UD 4 y UD 5.1. Incluye conceptos, ejemplos y explicacion de lo que hace cada parte.</p>
+<hr />
+<h1>1. Markdown (UD 2.0)</h1>
+<h2>Que es Markdown</h2>
+<p>Markdown es un lenguaje de marcado ligero que permite dar formato a texto plano mediante simbolos. Se utiliza en README de GitHub, Discord, Reddit, Notion y otras plataformas.</p>
+<h2>Sintaxis principal</h2>
+<h3>Titulos</h3>
+<p>Se usa <code>#</code>; cuantos mas simbolos, menor nivel de titulo.</p>
+<pre><code class="language-md"># Titulo principal
+## Subtitulo
+### Apartado
+#### Subapartado
+</code></pre>
+<p><strong>Asi se veria al visualizarlo:</strong></p>
+<h1>Titulo principal</h1>
+<h2>Subtitulo</h2>
+<h3>Apartado</h3>
+<h4>Subapartado</h4>
+<h3>Negrita, cursiva y tachado</h3>
+<pre><code class="language-md">**texto en negrita**
+*texto en cursiva*
+***negrita y cursiva***
+~~texto tachado~~
+</code></pre>
+<p><strong>Asi se veria:</strong></p>
+<p><strong>texto en negrita</strong></p>
+<p><em>texto en cursiva</em></p>
+<p><em><strong>negrita y cursiva</strong></em></p>
+<p><del>texto tachado</del></p>
+<ul>
+<li><code>**</code> marca negrita.</li>
+<li><code>*</code> marca cursiva.</li>
+<li><code>~~</code> muestra el texto tachado.</li>
+</ul>
+<h3>Listas</h3>
+<p>Lista sin orden:</p>
+<pre><code class="language-md">- Elemento
+- Otro elemento
+  - Sub-elemento
+</code></pre>
+<p><strong>Asi se veria:</strong></p>
+<ul>
+<li>Elemento</li>
+<li>Otro elemento<ul>
+<li>Sub-elemento</li>
+</ul>
+</li>
+</ul>
+<p>Lista numerada:</p>
+<pre><code class="language-md">1. Primer paso
+2. Segundo paso
+3. Tercer paso
+</code></pre>
+<p><strong>Asi se veria:</strong></p>
+<ol>
+<li>Primer paso</li>
+<li>Segundo paso</li>
+<li>Tercer paso</li>
+</ol>
+<p>Los guiones generan elementos sin orden; los numeros crean una lista de pasos.</p>
+<h3>Enlaces e imagenes</h3>
+<pre><code class="language-md">[Visitar Google](https://google.com)
+![Descripcion de la imagen](https://ejemplo.com/foto.jpg)
+</code></pre>
+<p><strong>Asi se veria:</strong></p>
+<p><a href="https://google.com">Visitar Google</a></p>
+<p><em>La linea de imagen mostraria la imagen indicada por la URL; si no carga, aparecera su texto alternativo.</em></p>
+<p>Un enlace usa <code>[texto](URL)</code>. Una imagen usa lo mismo pero con <code>!</code> delante. El texto alternativo describe la imagen si no se carga y ayuda a la accesibilidad.</p>
+<h3>Codigo</h3>
+<p>Codigo dentro de una frase:</p>
+<pre><code class="language-md">Ejecuta `ipconfig`.
+</code></pre>
+<p><strong>Asi se veria:</strong></p>
+<p>Ejecuta <code>ipconfig</code>.
+Bloque:</p>
+<pre><code class="language-md">```python
+print(&quot;Hola&quot;)
+```
+</code></pre>
+<p>Los acentos graves delimitan codigo. Tres acentos graves crean un bloque; indicar el lenguaje puede activar el resaltado.</p>
+<h3>Citas</h3>
+<pre><code class="language-md">&gt; Esta es una cita.
+</code></pre>
+<p><strong>Asi se veria:</strong></p>
+<blockquote>
+<p>Esta es una cita.
+El <code>&gt;</code> crea un bloque de cita.</p>
+</blockquote>
+<h3>Tablas</h3>
+<pre><code class="language-md">| Nombre | Edad |
+|---|---:|
+| Ana | 20 |
+| Luis | 21 |
+</code></pre>
+<p><strong>Asi se veria:</strong></p>
+<table>
+<thead>
+<tr>
+  <th>Nombre</th>
+  <th style="text-align:right">Edad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Ana</td>
+  <td style="text-align:right">20</td>
+</tr>
+<tr>
+  <td>Luis</td>
+  <td style="text-align:right">21</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>|</code> separa columnas.</li>
+<li>La segunda fila define la estructura y alineacion.</li>
+<li><code>---:</code> alinea a la derecha, <code>:---</code> izquierda y <code>:---:</code> centrado.</li>
+</ul>
+<h3>Separadores y escapar</h3>
+<pre><code class="language-md">---
+\*\*Esto se muestra literalmente\*\*
+</code></pre>
+<p><code>---</code> crea una linea horizontal. La barra invertida <code>\</code> evita que Markdown interprete un simbolo como formato.</p>
+<h3>Listas de tareas (GitHub Flavored Markdown)</h3>
+<pre><code class="language-md">- [x] Terminado
+- [ ] Pendiente
+</code></pre>
+<p><strong>Asi se veria:</strong></p>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled checked/>Terminado</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Pendiente
+<code>[x]</code> marca completado y <code>[ ]</code> pendiente. Es una extension usada, por ejemplo, en GitHub.</li>
+</ul>
+<hr />
+<h1>2. HTML: conceptos y estructura (UD 3.1)</h1>
+<h2>World Wide Web</h2>
+<p>La Web es un sistema de informacion que funciona sobre Internet y permite consultar documentos conectados mediante enlaces.</p>
+<ul>
+<li><strong>Hipertexto:</strong> texto que incluye enlaces a otros documentos.</li>
+<li><strong>Hipermedia:</strong> hipertexto que tambien puede incorporar imagenes, audio, video y otros contenidos.</li>
+<li><strong>Navegador:</strong> programa que interpreta HTML y muestra las paginas.</li>
+<li><strong>URL:</strong> direccion que identifica/localiza un recurso.</li>
+</ul>
+<h2>Que es HTML</h2>
+<p>HTML (HyperText Markup Language) es un lenguaje de marcas que estructura el contenido de una pagina. No es, por si solo, un lenguaje de programacion: describe elementos como titulos, parrafos, listas, imagenes y enlaces.</p>
+<h2>Etiquetas y elementos</h2>
+<p>Una etiqueta suele escribirse entre <code>&lt;</code> y <code>&gt;</code>:</p>
+<pre><code class="language-html">&lt;p&gt;Hola&lt;/p&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<p>Hola</p>
+  </div>
+</div>
+
+<p><strong>Asi se veria en el navegador:</strong></p>
+<p>Hola</p>
+<ul>
+<li><code>&lt;p&gt;</code>: apertura.</li>
+<li><code>Hola</code>: contenido.</li>
+<li><code>&lt;/p&gt;</code>: cierre.</li>
+</ul>
+<p>Algunas etiquetas no tienen pareja de cierre, por ejemplo <code>&lt;br&gt;</code> (salto de linea) o <code>&lt;img&gt;</code> (imagen).</p>
+<p><strong>Anidamiento correcto:</strong> las etiquetas deben cerrarse en orden inverso al de apertura:</p>
+<pre><code class="language-html">&lt;p&gt;&lt;strong&gt;Texto importante&lt;/strong&gt;&lt;/p&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<p><strong>Texto importante</strong></p>
+  </div>
+</div>
+
+<p>No se deben cruzar cierres.</p>
+<h2>Atributos</h2>
+<p>Los atributos aportan informacion o configuracion a una etiqueta:</p>
+<pre><code class="language-html">&lt;a href=&quot;https://ejemplo.com&quot; title=&quot;Ir al sitio&quot;&gt;Enlace&lt;/a&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<a href="https://ejemplo.com" title="Ir al sitio">Enlace</a>
+  </div>
+</div>
+
+<ul>
+<li><code>href</code>: destino del enlace.</li>
+<li><code>title</code>: informacion adicional (segun navegador, puede aparecer como tooltip).</li>
+<li>El valor se escribe despues de <code>=</code>; normalmente entre comillas.</li>
+</ul>
+<h2>Estructura basica de un documento</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Mi pagina&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hola&lt;/h1&gt;
+  &lt;p&gt;Mi primera pagina.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+
+  <h1>Hola</h1>
+  <p>Mi primera pagina.</p>
+
+  </div>
+</div>
+
+<p><strong>Asi se veria en el navegador:</strong></p>
+<h1>Hola</h1>
+<p>Mi primera pagina.</p>
+<ul>
+<li><code>&lt;!DOCTYPE html&gt;</code>: declara que se utiliza HTML moderno.</li>
+<li><code>&lt;html&gt;</code>: elemento raiz del documento; <code>lang</code> indica idioma.</li>
+<li><code>&lt;head&gt;</code>: metadatos y recursos, normalmente no visibles en el contenido.</li>
+<li><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code>: codificacion para representar caracteres.</li>
+<li><code>&lt;title&gt;</code>: titulo mostrado en la pestaña y usado por buscadores.</li>
+<li><code>&lt;body&gt;</code>: contenido visible.</li>
+<li><code>&lt;h1&gt;</code>: titulo principal.</li>
+<li><code>&lt;p&gt;</code>: parrafo.</li>
+</ul>
+<h2>Etiquetas de estructura y texto</h2>
+<h3>Parrafos y saltos</h3>
+<pre><code class="language-html">&lt;p&gt;Primer parrafo.&lt;/p&gt;
+&lt;p&gt;Segundo parrafo.&lt;/p&gt;
+Texto&lt;br&gt;en otra linea.
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<p>Primer parrafo.</p>
+<p>Segundo parrafo.</p>
+Texto<br>en otra linea.
+  </div>
+</div>
+
+<p><strong>Asi se veria en el navegador:</strong></p>
+<p>Primer parrafo.</p>
+<p>Segundo parrafo.</p>
+<p>Texto
+en otra linea.
+<code>&lt;p&gt;</code> crea un parrafo; <code>&lt;br&gt;</code> fuerza un salto de linea sin crear otro parrafo.</p>
+<h3>Titulos</h3>
+<pre><code class="language-html">&lt;h1&gt;Titulo principal&lt;/h1&gt;
+&lt;h2&gt;Apartado&lt;/h2&gt;
+&lt;h3&gt;Subapartado&lt;/h3&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<h1>Titulo principal</h1>
+<h2>Apartado</h2>
+<h3>Subapartado</h3>
+  </div>
+</div>
+
+<p><strong>Asi se veria en el navegador:</strong></p>
+<h1>Titulo principal</h1>
+<h2>Apartado</h2>
+<h3>Subapartado</h3>
+<p>Hay niveles <code>h1</code> a <code>h6</code>, que organizan jerarquicamente el contenido.</p>
+<h3>Contenedores: div y span</h3>
+<pre><code class="language-html">&lt;div&gt;
+  &lt;p&gt;Un bloque de contenido.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;Texto &lt;span&gt;que podemos marcar&lt;/span&gt; dentro del parrafo.&lt;/p&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<div>
+  <p>Un bloque de contenido.</p>
+</div>
+<p>Texto <span>que podemos marcar</span> dentro del parrafo.</p>
+  </div>
+</div>
+
+<p><strong>Asi se veria en el navegador:</strong></p>
+<p>Un bloque de contenido.</p>
+<p>Texto que podemos marcar dentro del parrafo.</p>
+<ul>
+<li><code>div</code>: contenedor de bloque generico, agrupa elementos.</li>
+<li><code>span</code>: contenedor en linea, permite marcar una parte de texto.
+Por si solos no dan un estilo especial; se suelen combinar con CSS.</li>
+</ul>
+<h3>Formato de texto</h3>
+<pre><code class="language-html">&lt;strong&gt;Importante&lt;/strong&gt;
+&lt;em&gt;Enfasis&lt;/em&gt;
+&lt;b&gt;Negrita visual&lt;/b&gt;
+&lt;i&gt;Cursiva visual&lt;/i&gt;
+&lt;small&gt;Texto mas pequeno&lt;/small&gt;
+&lt;del&gt;Texto eliminado&lt;/del&gt;
+&lt;ins&gt;Texto insertado&lt;/ins&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<strong>Importante</strong>
+<em>Enfasis</em>
+<b>Negrita visual</b>
+<i>Cursiva visual</i>
+<small>Texto mas pequeno</small>
+<del>Texto eliminado</del>
+<ins>Texto insertado</ins>
+  </div>
+</div>
+
+<p><strong>Asi se veria en el navegador:</strong></p>
+<p><strong>Importante</strong></p>
+<p><em>Enfasis</em></p>
+<p><strong>Negrita visual</strong></p>
+<p><em>Cursiva visual</em></p>
+<p><small>Texto mas pequeno</small></p>
+<p><del>Texto eliminado</del></p>
+<p><underline>Texto insertado</underline>
+<code>strong</code> y <code>em</code> expresan importancia/enfasis semantico; <code>b</code> e <code>i</code> se usan para cambios visuales sin el mismo significado semantico.</p>
+<h3>Espacios y texto preformateado</h3>
+<p>HTML normalmente agrupa espacios y saltos de linea del codigo fuente. <code>&lt;br&gt;</code> crea salto; <code>&amp;nbsp;</code> crea un espacio no separable. <code>&lt;pre&gt;</code> conserva espacios y saltos:</p>
+<pre><code class="language-html">&lt;pre&gt;
+  Texto con espacios
+    y sangria conservada.
+&lt;/pre&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<pre>
+  Texto con espacios
+    y sangria conservada.
+</pre>
+  </div>
+</div>
+
+<p><strong>Asi se veria en el navegador:</strong></p>
+<pre><code>Texto con espacios
+  y sangria conservada.</code></pre>
+<h3>Comentarios</h3>
+<pre><code class="language-html">&lt;!-- Este comentario no se muestra en la pagina --&gt;
+</code></pre>
+<p>Sirven para anotaciones dentro del codigo.</p>
+<h3>Colores</h3>
+<p>Los colores pueden expresarse, por ejemplo, mediante nombres o hexadecimal:</p>
+<pre><code class="language-html">&lt;p style=&quot;color: red;&quot;&gt;Rojo&lt;/p&gt;
+&lt;p style=&quot;color: #FF0000;&quot;&gt;Tambien rojo&lt;/p&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<p style="color: red;">Rojo</p>
+<p style="color: #FF0000;">Tambien rojo</p>
+  </div>
+</div>
+
+<p><code>#RRGGBB</code> representa rojo, verde y azul en hexadecimal. En CSS se recomienda controlar los estilos desde CSS, no abusar de atributos visuales antiguos.</p>
+<hr />
+<h1>3. Enlaces, listas, imagenes y tablas (UD 3.2)</h1>
+<h2>URL: partes</h2>
+<p>Ejemplo:
+<code>https://www.ejemplo.com/carpeta/pagina.html?tema=html#apartado</code></p>
+<ul>
+<li><strong>Protocolo:</strong> <code>https://</code>, como se comunica el navegador.</li>
+<li><strong>Servidor/dominio:</strong> <code>www.ejemplo.com</code>, donde se localiza el recurso.</li>
+<li><strong>Ruta:</strong> <code>/carpeta/pagina.html</code>, ruta del recurso.</li>
+<li><strong>Consulta:</strong> <code>?tema=html</code>, parametros enviados en la URL.</li>
+<li><strong>Fragmento:</strong> <code>#apartado</code>, posicion dentro del documento.</li>
+</ul>
+<h2>Enlaces con <code>&lt;a&gt;</code></h2>
+<pre><code class="language-html">&lt;a href=&quot;https://www.google.com&quot;&gt;Google&lt;/a&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<a href="https://www.google.com">Google</a>
+  </div>
+</div>
+
+<p><code>href</code> indica el destino y el texto entre etiquetas es el texto clicable.</p>
+<h3>Enlace absoluto y relativo</h3>
+<pre><code class="language-html">&lt;a href=&quot;https://ejemplo.com/contacto.html&quot;&gt;Contacto&lt;/a&gt;
+&lt;a href=&quot;contacto.html&quot;&gt;Contacto local&lt;/a&gt;
+&lt;a href=&quot;../index.html&quot;&gt;Pagina de nivel superior&lt;/a&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<a href="https://ejemplo.com/contacto.html">Contacto</a>
+<a href="contacto.html">Contacto local</a>
+<a href="../index.html">Pagina de nivel superior</a>
+  </div>
+</div>
+
+<ul>
+<li><strong>Absoluto:</strong> direccion completa; suele incluir protocolo y dominio.</li>
+<li><strong>Relativo:</strong> se calcula desde la ubicacion del archivo actual. <code>../</code> sube un nivel.</li>
+</ul>
+<h3>Enlace a una seccion</h3>
+<pre><code class="language-html">&lt;a href=&quot;#final&quot;&gt;Ir al final&lt;/a&gt;
+...
+&lt;h2 id=&quot;final&quot;&gt;Final&lt;/h2&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<a href="#final">Ir al final</a>
+...
+<h2 id="final">Final</h2>
+  </div>
+</div>
+
+<p>El <code>#final</code> apunta al elemento cuyo <code>id</code> sea <code>final</code>.</p>
+<h3>Otros enlaces habituales</h3>
+<pre><code class="language-html">&lt;a href=&quot;mailto:correo@ejemplo.com&quot;&gt;Enviar correo&lt;/a&gt;
+&lt;a href=&quot;https://ejemplo.com&quot; target=&quot;_blank&quot;&gt;Abrir otra pestaña&lt;/a&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<a href="mailto:correo@ejemplo.com">Enviar correo</a>
+<a href="https://ejemplo.com" target="_blank">Abrir otra pestaña</a>
+  </div>
+</div>
+
+<p><code>mailto:</code> abre el programa de correo. <code>target=&quot;_blank&quot;</code> intenta abrir el destino en otra pestaña/ventana.</p>
+<h2>Listas</h2>
+<h3>No ordenada (<code>ul</code>)</h3>
+<pre><code class="language-html">&lt;ul&gt;
+  &lt;li&gt;Pan&lt;/li&gt;
+  &lt;li&gt;Leche&lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<ul>
+  <li>Pan</li>
+  <li>Leche</li>
+</ul>
+  </div>
+</div>
+
+<p><code>ul</code> agrupa una lista sin orden y cada <code>li</code> es un elemento.</p>
+<h3>Ordenada (<code>ol</code>)</h3>
+<pre><code class="language-html">&lt;ol&gt;
+  &lt;li&gt;Encender&lt;/li&gt;
+  &lt;li&gt;Iniciar programa&lt;/li&gt;
+&lt;/ol&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<ol>
+  <li>Encender</li>
+  <li>Iniciar programa</li>
+</ol>
+  </div>
+</div>
+
+<p><code>ol</code> presenta elementos numerados o con otro orden indicado por estilo.</p>
+<h3>Lista de definiciones (<code>dl</code>)</h3>
+<pre><code class="language-html">&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Lenguaje de marcas para estructurar paginas.&lt;/dd&gt;
+&lt;/dl&gt;
+</code></pre>
+<p><code>dt</code> es el termino y <code>dd</code> su definicion/descripicion.</p>
+<h2>Imagenes</h2>
+<pre><code class="language-html">&lt;img src=&quot;imagenes/foto.jpg&quot; alt=&quot;Paisaje&quot; width=&quot;300&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<img src="imagenes/foto.jpg" alt="Paisaje" width="300">
+  </div>
+</div>
+
+<ul>
+<li><code>src</code>: ruta o URL de la imagen.</li>
+<li><code>alt</code>: descripcion alternativa.</li>
+<li><code>width</code>: ancho (hay otros atributos, aunque el tamaño visual suele controlarse con CSS).
+<code>img</code> es una etiqueta sin contenido textual encerrado.</li>
+</ul>
+<h2>Tablas</h2>
+<pre><code class="language-html">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Nombre&lt;/th&gt;
+    &lt;th&gt;Edad&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Ana&lt;/td&gt;
+    &lt;td&gt;20&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<table>
+  <tr>
+    <th>Nombre</th>
+    <th>Edad</th>
+  </tr>
+  <tr>
+    <td>Ana</td>
+    <td>20</td>
+  </tr>
+</table>
+  </div>
+</div>
+
+<ul>
+<li><code>table</code>: tabla.</li>
+<li><code>tr</code>: fila.</li>
+<li><code>th</code>: celda de encabezado.</li>
+<li><code>td</code>: celda de datos.</li>
+</ul>
+<h3>Agrupar y combinar celdas</h3>
+<pre><code class="language-html">&lt;table&gt;
+  &lt;caption&gt;Notas&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Alumno&lt;/th&gt;&lt;th&gt;Nota&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Eva&lt;/td&gt;&lt;td&gt;8&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<table>
+  <caption>Notas</caption>
+  <thead><tr><th>Alumno</th><th>Nota</th></tr></thead>
+  <tbody><tr><td>Eva</td><td>8</td></tr></tbody>
+</table>
+  </div>
+</div>
+
+<p><code>caption</code> da titulo; <code>thead</code> agrupa encabezados y <code>tbody</code> el contenido principal.</p>
+<ul>
+<li><code>colspan=&quot;2&quot;</code>: una celda ocupa varias columnas.</li>
+<li><code>rowspan=&quot;2&quot;</code>: una celda ocupa varias filas.</li>
+</ul>
+<hr />
+<h1>4. Metainformacion y formularios (UD 4)</h1>
+<h2>Cabecera <code>&lt;head&gt;</code></h2>
+<p>La cabecera contiene informacion acerca del documento y referencias a recursos:</p>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Pagina de ejemplo&quot;&gt;
+  &lt;title&gt;Pagina de ejemplo&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+</code></pre>
+<ul>
+<li><code>meta</code>: metadatos, informacion que no suele mostrarse como contenido.</li>
+<li><code>name</code>: nombre/tipo del metadato.</li>
+<li><code>content</code>: valor del metadato.</li>
+<li><code>link</code>: enlaza recursos externos; en el ejemplo, CSS.</li>
+<li><code>title</code>: titulo del documento.</li>
+</ul>
+<h2>DOCTYPE</h2>
+<p><code>&lt;!DOCTYPE html&gt;</code> informa al navegador del tipo/estandar de documento que debe interpretar. En HTML moderno se utiliza la declaracion sencilla anterior.</p>
+<h2>Formularios</h2>
+<p>Un formulario recoge datos del usuario y los envia a un destino para procesarlos.</p>
+<pre><code class="language-html">&lt;form action=&quot;procesar.php&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;nombre&quot;&gt;Nombre:&lt;/label&gt;
+  &lt;input type=&quot;text&quot; id=&quot;nombre&quot; name=&quot;nombre&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<form action="procesar.php" method="post">
+  <label for="nombre">Nombre:</label>
+  <input type="text" id="nombre" name="nombre">
+  <button type="submit">Enviar</button>
+</form>
+  </div>
+</div>
+
+<ul>
+<li><code>form</code>: define el formulario.</li>
+<li><code>action</code>: URL o destino al que se envian los datos.</li>
+<li><code>method</code>: metodo de envio, normalmente <code>get</code> o <code>post</code>.</li>
+<li><code>label</code>: etiqueta explicativa; <code>for</code> se relaciona con el <code>id</code> del control.</li>
+<li><code>input</code>: campo de entrada.</li>
+<li><code>name</code>: clave con la que se envia el dato.</li>
+<li><code>id</code>: identificador del elemento en el documento.</li>
+<li><code>submit</code>: boton que envia el formulario.</li>
+</ul>
+<h3>GET y POST</h3>
+<ul>
+<li><strong>GET:</strong> los datos se incorporan a la URL (consulta); se usa habitualmente para busquedas o peticiones que no cambian datos. No debe usarse para contrasenas.</li>
+<li><strong>POST:</strong> los datos se envian en el cuerpo de la peticion; suele usarse para enviar o modificar datos. No significa que por si solo sea seguro: para protegerlos se necesita HTTPS y gestion adecuada.</li>
+</ul>
+<h3>Campos habituales</h3>
+<p>Texto:</p>
+<pre><code class="language-html">&lt;input type=&quot;text&quot; name=&quot;usuario&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="text" name="usuario">
+  </div>
+</div>
+
+<p>Permite introducir texto.</p>
+<p>Contrasena:</p>
+<pre><code class="language-html">&lt;input type=&quot;password&quot; name=&quot;clave&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="password" name="clave">
+  </div>
+</div>
+
+<p>Oculta visualmente lo que se escribe, pero no cifra automaticamente el dato.</p>
+<p>Checkbox:</p>
+<pre><code class="language-html">&lt;input type=&quot;checkbox&quot; name=&quot;boletin&quot; value=&quot;si&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="checkbox" name="boletin" value="si">
+  </div>
+</div>
+
+<p>Casilla que puede marcarse o desmarcarse. Puede haber varias independientes.</p>
+<p>Radio:</p>
+<pre><code class="language-html">&lt;input type=&quot;radio&quot; name=&quot;color&quot; value=&quot;rojo&quot;&gt;
+&lt;input type=&quot;radio&quot; name=&quot;color&quot; value=&quot;azul&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="radio" name="color" value="rojo">
+<input type="radio" name="color" value="azul">
+  </div>
+</div>
+
+<p>Opciones excluyentes dentro de un grupo: al compartir <code>name</code>, normalmente solo se selecciona una.</p>
+<p>Enviar:</p>
+<pre><code class="language-html">&lt;input type=&quot;submit&quot; value=&quot;Enviar&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="submit" value="Enviar">
+  </div>
+</div>
+
+<p>Envia el formulario.</p>
+<p>Reset:</p>
+<pre><code class="language-html">&lt;input type=&quot;reset&quot; value=&quot;Borrar&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="reset" value="Borrar">
+  </div>
+</div>
+
+<p>Restablece los controles a sus valores iniciales; no necesariamente borra datos del servidor.</p>
+<p>Adjuntar fichero:</p>
+<pre><code class="language-html">&lt;input type=&quot;file&quot; name=&quot;archivo&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="file" name="archivo">
+  </div>
+</div>
+
+<p>Permite seleccionar un archivo. Para enviar archivos, el formulario normalmente necesita <code>method=&quot;post&quot;</code> y <code>enctype=&quot;multipart/form-data&quot;</code>.</p>
+<p>Campo oculto:</p>
+<pre><code class="language-html">&lt;input type=&quot;hidden&quot; name=&quot;id&quot; value=&quot;123&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="hidden" name="id" value="123">
+  </div>
+</div>
+
+<p>No aparece visualmente, pero envia un valor. No debe considerarse seguro: puede inspeccionarse y modificarse.</p>
+<p>Boton:</p>
+<pre><code class="language-html">&lt;button type=&quot;button&quot;&gt;Boton&lt;/button&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<button type="button">Boton</button>
+  </div>
+</div>
+
+<p>Boton que no envia el formulario por defecto si se especifica <code>type=&quot;button&quot;</code>; se suele usar con JavaScript.</p>
+<h3>Elementos avanzados</h3>
+<pre><code class="language-html">&lt;input type=&quot;email&quot; name=&quot;email&quot;&gt;
+&lt;input type=&quot;number&quot; name=&quot;edad&quot; min=&quot;0&quot; max=&quot;120&quot;&gt;
+&lt;input type=&quot;date&quot; name=&quot;fecha&quot;&gt;
+&lt;input type=&quot;url&quot; name=&quot;web&quot;&gt;
+&lt;textarea name=&quot;comentario&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+&lt;select name=&quot;provincia&quot;&gt;
+  &lt;option value=&quot;valencia&quot;&gt;Valencia&lt;/option&gt;
+  &lt;option value=&quot;alicante&quot;&gt;Alicante&lt;/option&gt;
+&lt;/select&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="email" name="email">
+<input type="number" name="edad" min="0" max="120">
+<input type="date" name="fecha">
+<input type="url" name="web">
+<textarea name="comentario" rows="4"></textarea>
+<select name="provincia">
+  <option value="valencia">Valencia</option>
+  <option value="alicante">Alicante</option>
+</select>
+  </div>
+</div>
+
+<ul>
+<li><code>email</code>, <code>number</code>, <code>date</code>, <code>url</code>: campos con tipo especifico y validaciones basicas del navegador.</li>
+<li><code>min</code>, <code>max</code>: limites para valores numericos/fechas segun el control.</li>
+<li><code>textarea</code>: texto de varias lineas.</li>
+<li><code>select</code>: lista desplegable.</li>
+<li><code>option</code>: opcion seleccionable.</li>
+</ul>
+<p><strong>Importante:</strong> la validacion del navegador ayuda, pero los datos deben validarse tambien en el servidor.</p>
+<hr />
+<h1>5. CSS: estilos y selectores (UD 5.1)</h1>
+<h2>Que es CSS</h2>
+<p>CSS (Cascading Style Sheets) define la presentacion de los documentos HTML: colores, fuentes, tamaños, margenes, distribucion y otros aspectos visuales. Permite separar contenido y diseño, reutilizar estilos y mantener mas facilmente una web.</p>
+<h2>Regla CSS</h2>
+<pre><code class="language-css">p {
+  color: blue;
+  font-size: 18px;
+}
+</code></pre>
+<ul>
+<li><code>p</code>: selector (a que elementos se aplica).</li>
+<li><code>color</code>: propiedad.</li>
+<li><code>blue</code>: valor.</li>
+<li><code>color: blue;</code>: declaracion.</li>
+<li><code>{ }</code>: agrupan declaraciones de una regla.</li>
+</ul>
+<h2>Formas de incluir CSS</h2>
+<h3>1. Hoja externa (preferida en proyectos)</h3>
+<p>Archivo <code>estilos.css</code>:</p>
+<pre><code class="language-css">p { color: blue; }
+</code></pre>
+<p>HTML:</p>
+<pre><code class="language-html">&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+</code></pre>
+<p>Se enlaza desde <code>head</code>; permite reutilizar el mismo fichero en muchas paginas.</p>
+<h3>2. CSS interno</h3>
+<pre><code class="language-html">&lt;head&gt;
+  &lt;style&gt;
+    p { color: blue; }
+  &lt;/style&gt;
+&lt;/head&gt;
+</code></pre>
+<p>Las reglas se escriben en la propia pagina, dentro de <code>style</code>.</p>
+<h3>3. CSS en linea</h3>
+<pre><code class="language-html">&lt;p style=&quot;color: blue;&quot;&gt;Texto&lt;/p&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<p style="color: blue;">Texto</p>
+  </div>
+</div>
+
+<p>Estilo en el atributo <code>style</code> del elemento. Es rapido, pero dificulta reutilizar y mantener estilos.</p>
+<h2>Comentarios</h2>
+<pre><code class="language-css">/* Comentario CSS */
+</code></pre>
+<p>El texto del comentario no se aplica como estilo.</p>
+<h2>Selectores basicos</h2>
+<p>Universal:</p>
+<pre><code class="language-css">* { margin: 0; }
+</code></pre>
+<p>Selecciona todos los elementos.</p>
+<p>De etiqueta:</p>
+<pre><code class="language-css">p { color: gray; }
+</code></pre>
+<p>Selecciona todos los parrafos.</p>
+<p>Descendente:</p>
+<pre><code class="language-css">article p { color: green; }
+</code></pre>
+<p>Selecciona los parrafos que esten dentro de <code>article</code>, incluso a varios niveles.</p>
+<p>Clase:</p>
+<pre><code class="language-html">&lt;p class=&quot;aviso&quot;&gt;Atencion&lt;/p&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<p class="aviso">Atencion</p>
+  </div>
+</div>
+
+<pre><code class="language-css">.aviso { color: red; }
+</code></pre>
+<p>La clase se puede usar en varios elementos. En CSS se escribe con <code>.</code>.</p>
+<p>ID:</p>
+<pre><code class="language-html">&lt;div id=&quot;cabecera&quot;&gt;...&lt;/div&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<div id="cabecera">...</div>
+  </div>
+</div>
+
+<pre><code class="language-css">#cabecera { background: black; }
+</code></pre>
+<p>El ID identifica un elemento; en CSS se escribe con <code>#</code>. En un documento, se debe procurar que cada ID sea unico.</p>
+<p>Combinado:</p>
+<pre><code class="language-css">p.aviso { color: red; }
+</code></pre>
+<p>Selecciona solo los parrafos que tengan clase <code>aviso</code>.</p>
+<h2>Selectores avanzados</h2>
+<p>Hijo directo:</p>
+<pre><code class="language-css">ul &gt; li { color: blue; }
+</code></pre>
+<p>Selecciona los <code>li</code> que sean hijos directos de <code>ul</code>, no los que esten mas profundamente anidados.</p>
+<p>Adyacente:</p>
+<pre><code class="language-css">h2 + p { margin-top: 0; }
+</code></pre>
+<p>Selecciona el primer <code>p</code> que aparece inmediatamente despues del <code>h2</code>, compartiendo padre.</p>
+<p>Atributo:</p>
+<pre><code class="language-css">input[type=&quot;text&quot;] { border: 1px solid; }
+</code></pre>
+<p>Selecciona elementos <code>input</code> cuyo atributo <code>type</code> sea <code>text</code>.</p>
+<h2>Agrupar selectores</h2>
+<pre><code class="language-css">h1, h2, h3 {
+  font-family: Arial;
+}
+</code></pre>
+<p>Aplica la misma regla a varios selectores, separados por coma.</p>
+<h2>Herencia</h2>
+<p>Algunas propiedades, como <code>color</code> y <code>font-family</code>, suelen heredarse desde el elemento padre a sus descendientes. Otras, como margenes, bordes y dimensiones, normalmente no.</p>
+<pre><code class="language-css">body { color: navy; }
+</code></pre>
+<p>El texto de descendientes puede heredar ese color, salvo que otra regla lo cambie.</p>
+<h2>Colisiones y especificidad</h2>
+<p>Cuando varias reglas intentan modificar la misma propiedad, el navegador resuelve cual se aplica teniendo en cuenta el origen, la importancia, la especificidad y el orden (entre otros factores).</p>
+<p>Idea basica de especificidad:</p>
+<ul>
+<li>Selector de etiqueta: menos especifico (<code>p</code>).</li>
+<li>Clase, atributo o pseudoclase: mas especifico (<code>.aviso</code>, <code>[type=&quot;text&quot;]</code>).</li>
+<li>ID: mas especifico (<code>#cabecera</code>).</li>
+<li>Estilos en linea suelen prevalecer sobre reglas normales de hojas.</li>
+</ul>
+<p>Si dos reglas tienen especificidad equivalente, normalmente gana la que aparece despues.</p>
+<pre><code class="language-css">p { color: black; }
+.aviso { color: red; }
+#mensaje { color: green; }
+</code></pre>
+<p>Para un elemento con <code>id=&quot;mensaje&quot;</code> y <code>class=&quot;aviso&quot;</code>, las reglas se enfrentan; el selector ID tiene mayor especificidad que clase y etiqueta (salvo reglas de mayor prioridad, como <code>!important</code> o situaciones de origen/cascada).</p>
+<h2>CSS para distintos medios</h2>
+<p>Se puede adaptar estilos a diferentes medios o tamaños.</p>
+<pre><code class="language-css">@media screen {
+  body { font-size: 18px; }
+}
+@media print {
+  body { color: black; }
+}
+</code></pre>
+<p><code>@media</code> aplica reglas cuando se cumplen las condiciones del medio. En el tema tambien se describen alternativas como <code>@import</code> y el atributo <code>media</code> en <code>link</code>.</p>
+<hr />
+<h1>6. Ejemplo completo: HTML + CSS + formulario + enlaces</h1>
+<p>Archivo <code>index.html</code>:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Pagina de ejemplo&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Mi pagina&lt;/h1&gt;
+  &lt;p class=&quot;intro&quot;&gt;Bienvenido.&lt;/p&gt;
+
+  &lt;a href=&quot;https://www.google.com&quot;&gt;Google&lt;/a&gt;
+
+  &lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;form action=&quot;#&quot; method=&quot;get&quot;&gt;
+    &lt;label for=&quot;nombre&quot;&gt;Nombre:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;nombre&quot; name=&quot;nombre&quot;&gt;
+    &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+
+  <h1>Mi pagina</h1>
+  <p class="intro">Bienvenido.</p>
+
+<p><a href="https://www.google.com">Google</a></p>
+  <ul>
+    <li>HTML</li>
+    <li>CSS</li>
+  </ul>
+
+  <form action="#" method="get">
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre">
+    <button type="submit">Enviar</button>
+  </form>
+
+  </div>
+</div>
+
+<p>Archivo <code>estilos.css</code>:</p>
+<pre><code class="language-css">body {
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+h1 {
+  color: darkblue;
+}
+
+.intro {
+  font-size: 20px;
+}
+
+a {
+  color: blue;
+}
+
+li {
+  margin-bottom: 5px;
+}
+</code></pre>
+<p>En HTML se estructura el contenido y se conectan los recursos. En CSS se define su aspecto. La clase <code>intro</code> permite aplicar estilo solo al parrafo que la usa; el selector <code>h1</code> afecta a los titulos <code>h1</code> de la pagina.</p>
+<hr />
+<h1>7. Repaso rapido: lo que conviene dominar</h1>
+<ul>
+<li>Markdown: titulos, negrita/cursiva, listas, enlaces, imagenes, codigo, citas y tablas.</li>
+<li>HTML: diferencia entre etiqueta, atributo y contenido; estructura <code>html/head/body</code>.</li>
+<li>HTML de texto: <code>p</code>, <code>br</code>, <code>h1-h6</code>, <code>div</code>, <code>span</code>, <code>strong</code>, <code>em</code>.</li>
+<li>Enlaces: <code>a</code>, <code>href</code>, URL absoluta/relativa, fragmentos <code>#</code>.</li>
+<li>Listas: <code>ul</code>, <code>ol</code>, <code>li</code>, <code>dl</code>, <code>dt</code>, <code>dd</code>.</li>
+<li>Imagenes: <code>img</code>, <code>src</code>, <code>alt</code>.</li>
+<li>Tablas: <code>table</code>, <code>tr</code>, <code>th</code>, <code>td</code>, <code>thead</code>, <code>tbody</code>, <code>colspan</code>, <code>rowspan</code>.</li>
+<li>Metadatos: <code>meta</code>, <code>title</code>, <code>link</code>, DOCTYPE.</li>
+<li>Formularios: <code>form</code>, <code>action</code>, <code>method</code>, <code>input</code>, <code>label</code>, <code>name</code>, <code>id</code>, GET/POST y tipos de campo.</li>
+<li>CSS: regla, selector, propiedad, valor, declaracion y las tres formas de incluir CSS.</li>
+<li>Selectores: universal, etiqueta, descendiente, clase, ID, hijo, adyacente y atributo.</li>
+<li>Cascada: herencia, especificidad y orden.</li>
+</ul>
+<hr />
+<h1>8. Ejemplos completos de HTML</h1>
+<p>En esta parte tienes paginas enteras para copiar en archivos <code>.html</code> y abrirlas en el navegador. Los ejemplos juntan varias etiquetas para que veas como se utilizan en una pagina real.</p>
+<h2>8.1 Pagina completa con textos, enlaces, listas e imagen</h2>
+<p>Guarda el codigo como <code>pagina.html</code>:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Mi primera web&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;Mi pagina personal&lt;/h1&gt;
+    &lt;p&gt;Bienvenido a mi primera pagina web.&lt;/p&gt;
+
+    &lt;h2&gt;Sobre mi&lt;/h2&gt;
+    &lt;p&gt;Estoy aprendiendo &lt;strong&gt;HTML&lt;/strong&gt; y &lt;em&gt;CSS&lt;/em&gt;.&lt;/p&gt;
+
+    &lt;h2&gt;Mis asignaturas&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;li&gt;Lenguaje de marcas&lt;/li&gt;
+        &lt;li&gt;Sistemas informaticos&lt;/li&gt;
+        &lt;li&gt;Bases de datos&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2&gt;Pasos para crear una web&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Crear el archivo HTML.&lt;/li&gt;
+        &lt;li&gt;Escribir la estructura.&lt;/li&gt;
+        &lt;li&gt;Añadir el contenido.&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2&gt;Una imagen&lt;/h2&gt;
+    &lt;img src=&quot;foto.jpg&quot; alt=&quot;Foto de ejemplo&quot; width=&quot;300&quot;&gt;
+
+    &lt;p&gt;
+        &lt;a href=&quot;https://www.google.com&quot;&gt;Visitar Google&lt;/a&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;&lt;a href=&quot;#arriba&quot;&gt;Volver al inicio&lt;/a&gt;&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+
+<pre><code>&lt;h1&gt;Mi pagina personal&lt;/h1&gt;
+&lt;p&gt;Bienvenido a mi primera pagina web.&lt;/p&gt;
+
+&lt;h2&gt;Sobre mi&lt;/h2&gt;
+&lt;p&gt;Estoy aprendiendo &lt;strong&gt;HTML&lt;/strong&gt; y &lt;em&gt;CSS&lt;/em&gt;.&lt;/p&gt;
+
+&lt;h2&gt;Mis asignaturas&lt;/h2&gt;
+&lt;ul&gt;
+    &lt;li&gt;Lenguaje de marcas&lt;/li&gt;
+    &lt;li&gt;Sistemas informaticos&lt;/li&gt;
+    &lt;li&gt;Bases de datos&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;Pasos para crear una web&lt;/h2&gt;
+&lt;ol&gt;
+    &lt;li&gt;Crear el archivo HTML.&lt;/li&gt;
+    &lt;li&gt;Escribir la estructura.&lt;/li&gt;
+    &lt;li&gt;Añadir el contenido.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;Una imagen&lt;/h2&gt;
+&lt;img src=&quot;foto.jpg&quot; alt=&quot;Foto de ejemplo&quot; width=&quot;300&quot;&gt;
+
+&lt;p&gt;
+    &lt;a href=&quot;https://www.google.com&quot;&gt;Visitar Google&lt;/a&gt;
+&lt;/p&gt;
+
+&lt;p&gt;&lt;a href=&quot;#arriba&quot;&gt;Volver al inicio&lt;/a&gt;&lt;/p&gt;</code></pre>
+<p></div></p>
+</div>
+
+<p><strong>Asi se veria en el navegador:</strong></p>
+<h1>Mi pagina personal</h1>
+<p>Bienvenido a mi primera pagina web.</p>
+<h2>Sobre mi</h2>
+<p>Estoy aprendiendo <strong>HTML</strong> y <em>CSS</em>.</p>
+<h2>Mis asignaturas</h2>
+<ul>
+<li>Lenguaje de marcas</li>
+<li>Sistemas informaticos</li>
+<li>Bases de datos</li>
+</ul>
+<h2>Pasos para crear una web</h2>
+<ol>
+<li>Crear el archivo HTML.</li>
+<li>Escribir la estructura.</li>
+<li>Añadir el contenido.</li>
+</ol>
+<h2>Una imagen</h2>
+<p><text>Se mostraria la imagen <code>foto.jpg</code> (si esta en la misma carpeta).</text></p>
+<p><a href="https://www.google.com">Visitar Google</a></p>
+<p><strong>Que hace cada parte:</strong></p>
+<ul>
+<li><code>head</code> contiene la configuracion y el titulo de la pestaña.</li>
+<li><code>body</code> contiene lo que aparece en la pagina.</li>
+<li><code>h1</code> y <code>h2</code> crean titulos de diferente nivel.</li>
+<li><code>p</code> crea parrafos.</li>
+<li><code>strong</code> resalta texto importante y <code>em</code> marca enfasis.</li>
+<li><code>ul</code> crea una lista con viñetas; <code>ol</code> crea una lista numerada.</li>
+<li><code>li</code> representa cada elemento de una lista.</li>
+<li><code>img</code> muestra una imagen. <code>src</code> indica donde esta el archivo y <code>alt</code> lo describe.</li>
+<li><code>a</code> crea un enlace. <code>href</code> indica a donde lleva.</li>
+</ul>
+<p>Para que funcione la imagen, coloca <code>foto.jpg</code> en la misma carpeta que <code>pagina.html</code>. El enlace <code>#arriba</code> necesita que exista un elemento con <code>id=&quot;arriba&quot;</code>; para que el ejemplo quede completo, puedes cambiar la etiqueta inicial por <code>&lt;h1 id=&quot;arriba&quot;&gt;Mi pagina personal&lt;/h1&gt;</code>.</p>
+<h2>8.2 Tabla completa con encabezado, filas y celdas combinadas</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Tabla de notas&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Notas del curso&lt;/h1&gt;
+
+&lt;table border=&quot;1&quot;&gt;
+    &lt;caption&gt;Resultados del trimestre&lt;/caption&gt;
+
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th rowspan=&quot;2&quot;&gt;Alumno&lt;/th&gt;
+            &lt;th colspan=&quot;2&quot;&gt;Notas&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;th&gt;HTML&lt;/th&gt;
+            &lt;th&gt;CSS&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Adam&lt;/td&gt;
+            &lt;td&gt;8&lt;/td&gt;
+            &lt;td&gt;9&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Samuel&lt;/td&gt;
+            &lt;td&gt;7&lt;/td&gt;
+            &lt;td&gt;8&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Media&lt;/th&gt;
+            &lt;td&gt;7.5&lt;/td&gt;
+            &lt;td&gt;8.5&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+
+<h1>Notas del curso</h1>
+
+<table border="1">
+    <caption>Resultados del trimestre</caption>
+
+<pre><code>&lt;thead&gt;
+    &lt;tr&gt;
+        &lt;th rowspan=&quot;2&quot;&gt;Alumno&lt;/th&gt;
+        &lt;th colspan=&quot;2&quot;&gt;Notas&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;th&gt;HTML&lt;/th&gt;
+        &lt;th&gt;CSS&lt;/th&gt;
+    &lt;/tr&gt;
+&lt;/thead&gt;
+
+&lt;tbody&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Adam&lt;/td&gt;
+        &lt;td&gt;8&lt;/td&gt;
+        &lt;td&gt;9&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Samuel&lt;/td&gt;
+        &lt;td&gt;7&lt;/td&gt;
+        &lt;td&gt;8&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/tbody&gt;
+
+&lt;tfoot&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Media&lt;/th&gt;
+        &lt;td&gt;7.5&lt;/td&gt;
+        &lt;td&gt;8.5&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/tfoot&gt;</code></pre>
+</table>
+
+  </div>
+</div>
+
+<p><strong>Asi se veria la tabla en el navegador:</strong></p>
+<table>
+<thead>
+<tr>
+  <th>Alumno</th>
+  <th style="text-align:right">Notas</th>
+  <th style="text-align:right"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td></td>
+  <td style="text-align:right">HTML</td>
+  <td style="text-align:right">CSS</td>
+</tr>
+<tr>
+  <td>Adam</td>
+  <td style="text-align:right">8</td>
+  <td style="text-align:right">9</td>
+</tr>
+<tr>
+  <td>Samuel</td>
+  <td style="text-align:right">7</td>
+  <td style="text-align:right">8</td>
+</tr>
+<tr>
+  <td><strong>Media</strong></td>
+  <td style="text-align:right">7.5</td>
+  <td style="text-align:right">8.5</td>
+</tr>
+</tbody>
+</table>
+<p><em>En el navegador, la celda «Alumno» ocupa dos filas y «Notas» ocupa dos columnas.</em></p>
+<p><strong>Partes de una tabla:</strong></p>
+<table>
+<thead>
+<tr>
+  <th>Etiqueta</th>
+  <th>Funcion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>table</code></td>
+  <td>Crea la tabla.</td>
+</tr>
+<tr>
+  <td><code>caption</code></td>
+  <td>Añade un titulo a la tabla.</td>
+</tr>
+<tr>
+  <td><code>thead</code></td>
+  <td>Agrupa las filas de encabezado.</td>
+</tr>
+<tr>
+  <td><code>tbody</code></td>
+  <td>Agrupa las filas de datos.</td>
+</tr>
+<tr>
+  <td><code>tfoot</code></td>
+  <td>Agrupa el resumen o pie.</td>
+</tr>
+<tr>
+  <td><code>tr</code></td>
+  <td>Crea una fila.</td>
+</tr>
+<tr>
+  <td><code>th</code></td>
+  <td>Celda de encabezado.</td>
+</tr>
+<tr>
+  <td><code>td</code></td>
+  <td>Celda normal.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Combinar celdas:</strong></p>
+<ul>
+<li><code>colspan=&quot;2&quot;</code> hace que una celda ocupe 2 columnas.</li>
+<li><code>rowspan=&quot;2&quot;</code> hace que una celda ocupe 2 filas.</li>
+<li>Cuando combinas celdas, debes quitar las celdas que quedan ocupadas por la combinacion. Si no, la tabla tendra una estructura incorrecta.</li>
+</ul>
+<p>Ejemplo pequeño:</p>
+<pre><code class="language-html">&lt;table border=&quot;1&quot;&gt;
+    &lt;tr&gt;
+        &lt;td colspan=&quot;2&quot;&gt;Ocupa dos columnas&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;Columna 1&lt;/td&gt;
+        &lt;td&gt;Columna 2&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<table border="1">
+    <tr>
+        <td colspan="2">Ocupa dos columnas</td>
+    </tr>
+    <tr>
+        <td>Columna 1</td>
+        <td>Columna 2</td>
+    </tr>
+</table>
+  </div>
+</div>
+
+<h2>8.3 Formulario completo de registro</h2>
+<p>Este ejemplo incluye texto, contraseña, radio buttons, checkbox, lista desplegable, area de texto, archivo y botones.</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Formulario de registro&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;h1&gt;Crear una cuenta&lt;/h1&gt;
+
+&lt;form action=&quot;procesar.php&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
+
+    &lt;fieldset&gt;
+        &lt;legend&gt;Datos personales&lt;/legend&gt;
+
+        &lt;label for=&quot;nombre&quot;&gt;Nombre:&lt;/label&gt;&lt;br&gt;
+        &lt;input type=&quot;text&quot; id=&quot;nombre&quot; name=&quot;nombre&quot;
+               size=&quot;30&quot; maxlength=&quot;40&quot; required&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;apellidos&quot;&gt;Apellidos:&lt;/label&gt;&lt;br&gt;
+        &lt;input type=&quot;text&quot; id=&quot;apellidos&quot; name=&quot;apellidos&quot;
+               size=&quot;30&quot; maxlength=&quot;60&quot;&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;clave&quot;&gt;Contraseña:&lt;/label&gt;&lt;br&gt;
+        &lt;input type=&quot;password&quot; id=&quot;clave&quot; name=&quot;clave&quot;
+               maxlength=&quot;20&quot;&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;correo&quot;&gt;Correo electronico:&lt;/label&gt;&lt;br&gt;
+        &lt;input type=&quot;email&quot; id=&quot;correo&quot; name=&quot;correo&quot;&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;p&gt;Sexo:&lt;/p&gt;
+        &lt;input type=&quot;radio&quot; id=&quot;hombre&quot; name=&quot;sexo&quot; value=&quot;hombre&quot;&gt;
+        &lt;label for=&quot;hombre&quot;&gt;Hombre&lt;/label&gt;
+
+        &lt;input type=&quot;radio&quot; id=&quot;mujer&quot; name=&quot;sexo&quot; value=&quot;mujer&quot;&gt;
+        &lt;label for=&quot;mujer&quot;&gt;Mujer&lt;/label&gt;
+    &lt;/fieldset&gt;
+
+    &lt;br&gt;
+
+    &lt;fieldset&gt;
+        &lt;legend&gt;Preferencias&lt;/legend&gt;
+
+        &lt;p&gt;Temas que te interesan:&lt;/p&gt;
+        &lt;input type=&quot;checkbox&quot; id=&quot;html&quot; name=&quot;temas&quot; value=&quot;html&quot;&gt;
+        &lt;label for=&quot;html&quot;&gt;HTML&lt;/label&gt;&lt;br&gt;
+
+        &lt;input type=&quot;checkbox&quot; id=&quot;css&quot; name=&quot;temas&quot; value=&quot;css&quot;&gt;
+        &lt;label for=&quot;css&quot;&gt;CSS&lt;/label&gt;&lt;br&gt;
+
+        &lt;input type=&quot;checkbox&quot; id=&quot;javascript&quot; name=&quot;temas&quot; value=&quot;javascript&quot;&gt;
+        &lt;label for=&quot;javascript&quot;&gt;JavaScript&lt;/label&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;ciudad&quot;&gt;Ciudad:&lt;/label&gt;&lt;br&gt;
+        &lt;select id=&quot;ciudad&quot; name=&quot;ciudad&quot;&gt;
+            &lt;option value=&quot;&quot;&gt;Elige una ciudad&lt;/option&gt;
+            &lt;option value=&quot;valencia&quot;&gt;Valencia&lt;/option&gt;
+            &lt;option value=&quot;alicante&quot;&gt;Alicante&lt;/option&gt;
+            &lt;option value=&quot;castellon&quot;&gt;Castellon&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;comentario&quot;&gt;Comentarios:&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id=&quot;comentario&quot; name=&quot;comentario&quot;
+                  rows=&quot;5&quot; cols=&quot;40&quot;&gt;&lt;/textarea&gt;
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label for=&quot;foto&quot;&gt;Subir una foto:&lt;/label&gt;&lt;br&gt;
+        &lt;input type=&quot;file&quot; id=&quot;foto&quot; name=&quot;foto&quot;&gt;
+    &lt;/fieldset&gt;
+
+    &lt;br&gt;
+
+    &lt;input type=&quot;hidden&quot; name=&quot;origen&quot; value=&quot;registro&quot;&gt;
+
+    &lt;input type=&quot;submit&quot; value=&quot;Registrarse&quot;&gt;
+    &lt;input type=&quot;reset&quot; value=&quot;Borrar formulario&quot;&gt;
+
+&lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+
+<h1>Crear una cuenta</h1>
+
+<form action="procesar.php" method="post" enctype="multipart/form-data">
+
+<pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;Datos personales&lt;/legend&gt;
+
+    &lt;label for=&quot;nombre&quot;&gt;Nombre:&lt;/label&gt;&lt;br&gt;
+    &lt;input type=&quot;text&quot; id=&quot;nombre&quot; name=&quot;nombre&quot;
+           size=&quot;30&quot; maxlength=&quot;40&quot; required&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label for=&quot;apellidos&quot;&gt;Apellidos:&lt;/label&gt;&lt;br&gt;
+    &lt;input type=&quot;text&quot; id=&quot;apellidos&quot; name=&quot;apellidos&quot;
+           size=&quot;30&quot; maxlength=&quot;60&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label for=&quot;clave&quot;&gt;Contraseña:&lt;/label&gt;&lt;br&gt;
+    &lt;input type=&quot;password&quot; id=&quot;clave&quot; name=&quot;clave&quot;
+           maxlength=&quot;20&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label for=&quot;correo&quot;&gt;Correo electronico:&lt;/label&gt;&lt;br&gt;
+    &lt;input type=&quot;email&quot; id=&quot;correo&quot; name=&quot;correo&quot;&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;p&gt;Sexo:&lt;/p&gt;
+    &lt;input type=&quot;radio&quot; id=&quot;hombre&quot; name=&quot;sexo&quot; value=&quot;hombre&quot;&gt;
+    &lt;label for=&quot;hombre&quot;&gt;Hombre&lt;/label&gt;
+
+    &lt;input type=&quot;radio&quot; id=&quot;mujer&quot; name=&quot;sexo&quot; value=&quot;mujer&quot;&gt;
+    &lt;label for=&quot;mujer&quot;&gt;Mujer&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;br&gt;
+
+&lt;fieldset&gt;
+    &lt;legend&gt;Preferencias&lt;/legend&gt;
+
+    &lt;p&gt;Temas que te interesan:&lt;/p&gt;
+    &lt;input type=&quot;checkbox&quot; id=&quot;html&quot; name=&quot;temas&quot; value=&quot;html&quot;&gt;
+    &lt;label for=&quot;html&quot;&gt;HTML&lt;/label&gt;&lt;br&gt;
+
+    &lt;input type=&quot;checkbox&quot; id=&quot;css&quot; name=&quot;temas&quot; value=&quot;css&quot;&gt;
+    &lt;label for=&quot;css&quot;&gt;CSS&lt;/label&gt;&lt;br&gt;
+
+    &lt;input type=&quot;checkbox&quot; id=&quot;javascript&quot; name=&quot;temas&quot; value=&quot;javascript&quot;&gt;
+    &lt;label for=&quot;javascript&quot;&gt;JavaScript&lt;/label&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label for=&quot;ciudad&quot;&gt;Ciudad:&lt;/label&gt;&lt;br&gt;
+    &lt;select id=&quot;ciudad&quot; name=&quot;ciudad&quot;&gt;
+        &lt;option value=&quot;&quot;&gt;Elige una ciudad&lt;/option&gt;
+        &lt;option value=&quot;valencia&quot;&gt;Valencia&lt;/option&gt;
+        &lt;option value=&quot;alicante&quot;&gt;Alicante&lt;/option&gt;
+        &lt;option value=&quot;castellon&quot;&gt;Castellon&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label for=&quot;comentario&quot;&gt;Comentarios:&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id=&quot;comentario&quot; name=&quot;comentario&quot;
+              rows=&quot;5&quot; cols=&quot;40&quot;&gt;&lt;/textarea&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label for=&quot;foto&quot;&gt;Subir una foto:&lt;/label&gt;&lt;br&gt;
+    &lt;input type=&quot;file&quot; id=&quot;foto&quot; name=&quot;foto&quot;&gt;
+&lt;/fieldset&gt;
+
+&lt;br&gt;
+
+&lt;input type=&quot;hidden&quot; name=&quot;origen&quot; value=&quot;registro&quot;&gt;
+
+&lt;input type=&quot;submit&quot; value=&quot;Registrarse&quot;&gt;
+&lt;input type=&quot;reset&quot; value=&quot;Borrar formulario&quot;&gt;</code></pre>
+</form>
+
+  </div>
+</div>
+
+<p><strong>Asi se veria el formulario en el navegador (vista aproximada):</strong></p>
+<box border radius="lg" padding={3} gap={2}>
+  **Crear una cuenta**
+
+<p><text weight="semibold">Datos personales</text>
+<text size="sm">Nombre:</text>
+<box border radius="md" padding={2}>Escribe tu nombre</box>
+<text size="sm">Apellidos:</text>
+<box border radius="md" padding={2}>Escribe tus apellidos</box>
+<text size="sm">Contraseña:</text>
+<box border radius="md" padding={2}>••••••••</box>
+<text size="sm">Correo electronico:</text>
+<box border radius="md" padding={2}>correo@ejemplo.com</box>
+<strong>Sexo:</strong>
+○ Hombre　 ○ Mujer
+<divider color="subtle"/>
+<text weight="semibold">Preferencias</text>
+<strong>Temas que te interesan:</strong>
+□ HTML</p>
+<p>□ CSS</p>
+<p>□ JavaScript
+<text size="sm">Ciudad:</text>
+<box border radius="md" padding={2}>Elige una ciudad　⌄</box>
+<text size="sm">Comentarios:</text>
+<box border radius="md" padding={3} minHeight="64px">Escribe aqui...</box>
+<text size="sm">Subir una foto:</text>
+<box border radius="md" padding={2}>Seleccionar archivo</box>
+<row gap={2}>
+<badge color="success">Registrarse</badge>
+<badge>Borrar formulario</badge>
+</row>
+</box></p>
+<p><em>La apariencia exacta depende del navegador y del CSS aplicado. Este formulario necesita un archivo <code>procesar.php</code> en el servidor para procesar realmente los datos.</em></p>
+<h3>Explicacion de los atributos del formulario</h3>
+<table>
+<thead>
+<tr>
+  <th>Atributo</th>
+  <th>Para que sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>action</code></td>
+  <td>Direccion que recibira/procesara los datos.</td>
+</tr>
+<tr>
+  <td><code>method</code></td>
+  <td>Metodo de envio: <code>get</code> o <code>post</code>.</td>
+</tr>
+<tr>
+  <td><code>enctype</code></td>
+  <td>Tipo de codificacion. Para subir archivos se usa <code>multipart/form-data</code>.</td>
+</tr>
+<tr>
+  <td><code>name</code></td>
+  <td>Nombre con el que se envia el dato.</td>
+</tr>
+<tr>
+  <td><code>id</code></td>
+  <td>Identificador del elemento en el HTML.</td>
+</tr>
+<tr>
+  <td><code>value</code></td>
+  <td>Valor que se envia si el control esta seleccionado o se rellena.</td>
+</tr>
+<tr>
+  <td><code>size</code></td>
+  <td>Ancho aproximado del campo de texto.</td>
+</tr>
+<tr>
+  <td><code>maxlength</code></td>
+  <td>Maximo de caracteres que se pueden escribir.</td>
+</tr>
+<tr>
+  <td><code>checked</code></td>
+  <td>Marca inicialmente un checkbox o radio.</td>
+</tr>
+<tr>
+  <td><code>selected</code></td>
+  <td>Marca inicialmente una opcion de <code>select</code>.</td>
+</tr>
+<tr>
+  <td><code>multiple</code></td>
+  <td>Permite seleccionar varias opciones en un <code>select</code>.</td>
+</tr>
+<tr>
+  <td><code>required</code></td>
+  <td>Indica que el campo debe rellenarse antes de enviar.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ojo con <code>name</code> e <code>id</code>:</strong> <code>id</code> identifica el campo en la pagina y permite relacionarlo con <code>label</code>. <code>name</code> es el nombre de la variable que se envia al servidor. Para que un campo se envie correctamente, normalmente necesita <code>name</code>.</p>
+<h3>Diferencias entre los tipos de campo</h3>
+<pre><code class="language-html">&lt;input type=&quot;text&quot; name=&quot;usuario&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="text" name="usuario">
+  </div>
+</div>
+
+<p>Permite escribir texto normal.</p>
+<pre><code class="language-html">&lt;input type=&quot;password&quot; name=&quot;clave&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="password" name="clave">
+  </div>
+</div>
+
+<p>Muestra puntos o asteriscos en lugar del texto escrito. No cifra el dato por si mismo.</p>
+<pre><code class="language-html">&lt;input type=&quot;checkbox&quot; name=&quot;aficiones&quot; value=&quot;musica&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="checkbox" name="aficiones" value="musica">
+  </div>
+</div>
+
+<p>Casilla independiente. Se pueden marcar varias.</p>
+<pre><code class="language-html">&lt;input type=&quot;radio&quot; name=&quot;sexo&quot; value=&quot;hombre&quot;&gt;
+&lt;input type=&quot;radio&quot; name=&quot;sexo&quot; value=&quot;mujer&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="radio" name="sexo" value="hombre">
+<input type="radio" name="sexo" value="mujer">
+  </div>
+</div>
+
+<p>Opciones excluyentes si comparten el mismo <code>name</code>.</p>
+<pre><code class="language-html">&lt;input type=&quot;submit&quot; value=&quot;Enviar&quot;&gt;
+&lt;input type=&quot;reset&quot; value=&quot;Limpiar&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="submit" value="Enviar">
+<input type="reset" value="Limpiar">
+  </div>
+</div>
+
+<p>El primero envia el formulario y el segundo restaura los valores iniciales.</p>
+<pre><code class="language-html">&lt;input type=&quot;file&quot; name=&quot;documento&quot;&gt;
+&lt;input type=&quot;hidden&quot; name=&quot;codigo&quot; value=&quot;123&quot;&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<input type="file" name="documento">
+<input type="hidden" name="codigo" value="123">
+  </div>
+</div>
+
+<p>El primero permite elegir un archivo. El segundo envia un dato que no se muestra como campo visible; no es un mecanismo de seguridad.</p>
+<h3>Lista desplegable y area de texto</h3>
+<pre><code class="language-html">&lt;label for=&quot;ciclo&quot;&gt;Ciclo:&lt;/label&gt;
+&lt;select id=&quot;ciclo&quot; name=&quot;ciclo&quot;&gt;
+    &lt;option value=&quot;smr&quot;&gt;SMR&lt;/option&gt;
+    &lt;option value=&quot;asir&quot;&gt;ASIR&lt;/option&gt;
+    &lt;option value=&quot;daw&quot;&gt;DAW&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;label for=&quot;opinion&quot;&gt;Opinion:&lt;/label&gt;
+&lt;textarea id=&quot;opinion&quot; name=&quot;opinion&quot; rows=&quot;4&quot; cols=&quot;30&quot;&gt;&lt;/textarea&gt;
+</code></pre>
+<ul>
+<li><code>select</code> crea la lista desplegable.</li>
+<li><code>option</code> crea cada opcion.</li>
+<li><code>textarea</code> crea un cuadro para escribir varias lineas.</li>
+<li><code>rows</code> indica las filas visibles y <code>cols</code> el ancho aproximado en caracteres.</li>
+</ul>
+<h3>Agrupar campos: fieldset y legend</h3>
+<pre><code class="language-html">&lt;fieldset&gt;
+    &lt;legend&gt;Datos de acceso&lt;/legend&gt;
+    &lt;label for=&quot;usuario&quot;&gt;Usuario:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;usuario&quot; name=&quot;usuario&quot;&gt;
+    &lt;label for=&quot;password&quot;&gt;Clave:&lt;/label&gt;
+    &lt;input type=&quot;password&quot; id=&quot;password&quot; name=&quot;password&quot;&gt;
+&lt;/fieldset&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<fieldset>
+    <legend>Datos de acceso</legend>
+    <label for="usuario">Usuario:</label>
+    <input type="text" id="usuario" name="usuario">
+    <label for="password">Clave:</label>
+    <input type="password" id="password" name="password">
+</fieldset>
+  </div>
+</div>
+
+<p><code>fieldset</code> agrupa campos relacionados y <code>legend</code> pone un titulo al grupo.</p>
+<h2>8.4 Diferencia entre GET y POST con ejemplos</h2>
+<p>Formulario GET:</p>
+<pre><code class="language-html">&lt;form action=&quot;buscar.php&quot; method=&quot;get&quot;&gt;
+    &lt;label for=&quot;busqueda&quot;&gt;Buscar:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;busqueda&quot; name=&quot;q&quot;&gt;
+    &lt;input type=&quot;submit&quot; value=&quot;Buscar&quot;&gt;
+&lt;/form&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<form action="buscar.php" method="get">
+    <label for="busqueda">Buscar:</label>
+    <input type="text" id="busqueda" name="q">
+    <input type="submit" value="Buscar">
+</form>
+  </div>
+</div>
+
+<p>Al enviar, el dato se incorpora a la URL, por ejemplo <code>buscar.php?q=html</code>. Es util para busquedas y filtros.</p>
+<p>Formulario POST:</p>
+<pre><code class="language-html">&lt;form action=&quot;guardar.php&quot; method=&quot;post&quot;&gt;
+    &lt;label for=&quot;nombre&quot;&gt;Nombre:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;nombre&quot; name=&quot;nombre&quot;&gt;
+    &lt;input type=&quot;submit&quot; value=&quot;Guardar&quot;&gt;
+&lt;/form&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<form action="guardar.php" method="post">
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre">
+    <input type="submit" value="Guardar">
+</form>
+  </div>
+</div>
+
+<p>Los datos se envian en el cuerpo de la peticion, no como parametros visibles en la URL. Es habitual para enviar o modificar informacion. POST por si solo no cifra los datos: para proteger la comunicacion se utiliza HTTPS.</p>
+<hr />
+<h1>9. CSS visual: colores, tamaños, margenes y alineaciones</h1>
+<h2>9.1 Como se escribe una regla CSS</h2>
+<pre><code class="language-css">h1 {
+    color: blue;
+    text-align: center;
+}
+</code></pre>
+<ul>
+<li><code>h1</code> es el selector: el elemento al que se aplica.</li>
+<li><code>color</code> y <code>text-align</code> son propiedades.</li>
+<li><code>blue</code> y <code>center</code> son valores.</li>
+<li>Cada declaracion termina en <code>;</code>.</li>
+</ul>
+<h2>9.2 Colores</h2>
+<pre><code class="language-css">h1 {
+    color: red;
+}
+
+p {
+    color: #336699;
+    background-color: lightgray;
+}
+</code></pre>
+<ul>
+<li><code>color</code> cambia el color del texto.</li>
+<li><code>background-color</code> cambia el color de fondo.</li>
+<li>Se pueden usar nombres (<code>red</code>, <code>blue</code>) o valores hexadecimales (<code>#336699</code>).</li>
+<li>En hexadecimal, los pares representan rojo, verde y azul: <code>#RRGGBB</code>.</li>
+</ul>
+<h2>9.3 Tamaños y unidades</h2>
+<pre><code class="language-css">h1 {
+    font-size: 32px;
+}
+
+p {
+    font-size: 1.2em;
+}
+
+.caja {
+    width: 300px;
+    height: 150px;
+}
+</code></pre>
+<ul>
+<li><code>px</code>: pixeles CSS.</li>
+<li><code>%</code>: porcentaje respecto al contexto correspondiente.</li>
+<li><code>em</code>: unidad relativa al tamaño de letra del elemento/contexto.</li>
+<li><code>rem</code>: unidad relativa al tamaño de letra del elemento raiz.</li>
+<li><code>width</code>: ancho.</li>
+<li><code>height</code>: alto.</li>
+</ul>
+<h2>9.4 Tipos y estilos de letra</h2>
+<pre><code class="language-css">p {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: underline;
+}
+</code></pre>
+<ul>
+<li><code>font-family</code>: tipo de letra.</li>
+<li><code>font-size</code>: tamaño.</li>
+<li><code>font-weight</code>: grosor; <code>bold</code> es negrita.</li>
+<li><code>font-style</code>: estilo; <code>italic</code> es cursiva.</li>
+<li><code>text-decoration</code>: decoracion, por ejemplo subrayado.</li>
+</ul>
+<h2>9.5 Alineacion del texto</h2>
+<pre><code class="language-css">.izquierda {
+    text-align: left;
+}
+
+.centro {
+    text-align: center;
+}
+
+.derecha {
+    text-align: right;
+}
+
+.justificado {
+    text-align: justify;
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+  <th>Valor</th>
+  <th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>left</code></td>
+  <td>Texto alineado a la izquierda.</td>
+</tr>
+<tr>
+  <td><code>center</code></td>
+  <td>Texto centrado.</td>
+</tr>
+<tr>
+  <td><code>right</code></td>
+  <td>Texto alineado a la derecha.</td>
+</tr>
+<tr>
+  <td><code>justify</code></td>
+  <td>Ajusta los espacios para alinear ambos lados del texto.</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplo HTML:</p>
+<pre><code class="language-html">&lt;p class=&quot;izquierda&quot;&gt;Texto a la izquierda.&lt;/p&gt;
+&lt;p class=&quot;centro&quot;&gt;Texto centrado.&lt;/p&gt;
+&lt;p class=&quot;derecha&quot;&gt;Texto a la derecha.&lt;/p&gt;
+&lt;p class=&quot;justificado&quot;&gt;Texto justificado. Este parrafo sirve para ver como el navegador ajusta el espacio entre palabras para que las lineas ocupen el ancho disponible.&lt;/p&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<p class="izquierda">Texto a la izquierda.</p>
+<p class="centro">Texto centrado.</p>
+<p class="derecha">Texto a la derecha.</p>
+<p class="justificado">Texto justificado. Este parrafo sirve para ver como el navegador ajusta el espacio entre palabras para que las lineas ocupen el ancho disponible.</p>
+  </div>
+</div>
+
+<p><strong>Importante:</strong> <code>text-align</code> alinea el contenido en linea (por ejemplo texto) dentro de un bloque. No centra por si solo una caja completa.</p>
+<h2>9.6 Centrar una caja</h2>
+<p>Una forma habitual de centrar horizontalmente una caja con un ancho definido es:</p>
+<pre><code class="language-css">.caja {
+    width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+</code></pre>
+<p>Tambien se puede escribir de forma abreviada:</p>
+<pre><code class="language-css">.caja {
+    width: 300px;
+    margin: 0 auto;
+}
+</code></pre>
+<p><code>margin: 0 auto</code> deja margen superior e inferior a cero y reparte automaticamente el espacio horizontal sobrante a ambos lados.</p>
+<h2>9.7 Margen, borde y relleno (modelo de caja)</h2>
+<pre><code class="language-css">.caja {
+    width: 300px;
+    padding: 20px;
+    border: 2px solid black;
+    margin: 30px;
+}
+</code></pre>
+<ul>
+<li><code>content</code>: contenido (texto, imagen, etc.).</li>
+<li><code>padding</code>: espacio entre el contenido y el borde.</li>
+<li><code>border</code>: borde que rodea el contenido y el padding.</li>
+<li><code>margin</code>: espacio exterior que separa la caja de otros elementos.</li>
+</ul>
+<p>Se puede indicar cada lado:</p>
+<pre><code class="language-css">.caja {
+    margin-top: 10px;
+    margin-right: 20px;
+    margin-bottom: 10px;
+    margin-left: 20px;
+
+    padding-top: 5px;
+    padding-right: 15px;
+    padding-bottom: 5px;
+    padding-left: 15px;
+}
+</code></pre>
+<p>Abreviatura de cuatro valores:</p>
+<pre><code class="language-css">.caja {
+    margin: 10px 20px 30px 40px;
+}
+</code></pre>
+<p>El orden es <strong>arriba, derecha, abajo, izquierda</strong> (sentido de las agujas del reloj).</p>
+<h2>9.8 Bordes y esquinas</h2>
+<pre><code class="language-css">.tarjeta {
+    border: 2px solid #333;
+    border-radius: 12px;
+}
+</code></pre>
+<ul>
+<li><code>border-width</code>: grosor del borde.</li>
+<li><code>border-style</code>: tipo de borde (<code>solid</code>, <code>dashed</code>, <code>dotted</code>, etc.).</li>
+<li><code>border-color</code>: color.</li>
+<li><code>border-radius</code>: redondea las esquinas.</li>
+</ul>
+<h2>9.9 Alinear elementos con Flexbox (ampliacion practica)</h2>
+<p>Flexbox permite distribuir y alinear elementos dentro de un contenedor. Es una forma moderna de crear filas y columnas adaptables.</p>
+<pre><code class="language-html">&lt;div class=&quot;contenedor&quot;&gt;
+    &lt;div class=&quot;elemento&quot;&gt;Uno&lt;/div&gt;
+    &lt;div class=&quot;elemento&quot;&gt;Dos&lt;/div&gt;
+    &lt;div class=&quot;elemento&quot;&gt;Tres&lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+<div class="contenedor">
+    <div class="elemento">Uno</div>
+    <div class="elemento">Dos</div>
+    <div class="elemento">Tres</div>
+</div>
+  </div>
+</div>
+
+<pre><code class="language-css">.contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 150px;
+}
+
+.elemento {
+    padding: 20px;
+    background-color: lightblue;
+}
+</code></pre>
+<ul>
+<li><code>display: flex</code>: activa Flexbox en el contenedor.</li>
+<li><code>justify-content</code>: distribuye los elementos en el eje principal.</li>
+<li><code>align-items</code>: alinea los elementos en el eje perpendicular.</li>
+<li><code>gap</code>: separacion entre elementos.</li>
+<li><code>flex-direction: row</code>: coloca los elementos en fila.</li>
+<li><code>flex-direction: column</code>: coloca los elementos en columna.</li>
+</ul>
+<p>Valores comunes de <code>justify-content</code>:</p>
+<ul>
+<li><code>flex-start</code>: al principio.</li>
+<li><code>center</code>: en el centro.</li>
+<li><code>flex-end</code>: al final.</li>
+<li><code>space-between</code>: reparte el espacio entre elementos.</li>
+<li><code>space-around</code>: deja espacio alrededor de cada elemento.</li>
+<li><code>space-evenly</code>: reparte el espacio de forma uniforme.</li>
+</ul>
+<h2>9.10 Alineacion vertical en celdas de tabla</h2>
+<pre><code class="language-css">td, th {
+    vertical-align: middle;
+    text-align: center;
+}
+</code></pre>
+<ul>
+<li><code>vertical-align</code> controla la alineacion vertical de contenido en celdas de tabla (y algunos elementos en linea).</li>
+<li>Valores habituales: <code>top</code>, <code>middle</code>, <code>bottom</code>.</li>
+<li><code>text-align</code> controla la alineacion horizontal del texto.</li>
+</ul>
+<hr />
+<h1>10. Ejemplo completo de pagina con CSS externo</h1>
+<p>Crea una carpeta y dentro guarda dos archivos: <code>index.html</code> y <code>estilos.css</code>.</p>
+<h2>Archivo index.html</h2>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Mi web con CSS&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;Mi pagina web&lt;/h1&gt;
+        &lt;p&gt;Ejemplo de HTML y CSS&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;nav&gt;
+        &lt;a href=&quot;#inicio&quot;&gt;Inicio&lt;/a&gt;
+        &lt;a href=&quot;#asignaturas&quot;&gt;Asignaturas&lt;/a&gt;
+        &lt;a href=&quot;#contacto&quot;&gt;Contacto&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main id=&quot;inicio&quot;&gt;
+        &lt;section&gt;
+            &lt;h2&gt;Bienvenido&lt;/h2&gt;
+            &lt;p class=&quot;destacado&quot;&gt;Esta pagina separa el contenido HTML del diseño CSS.&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;section id=&quot;asignaturas&quot;&gt;
+            &lt;h2&gt;Asignaturas&lt;/h2&gt;
+            &lt;table&gt;
+                &lt;tr&gt;
+                    &lt;th&gt;Asignatura&lt;/th&gt;
+                    &lt;th&gt;Horas&lt;/th&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;Lenguaje de marcas&lt;/td&gt;
+                    &lt;td&gt;4&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;Bases de datos&lt;/td&gt;
+                    &lt;td&gt;5&lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+        &lt;/section&gt;
+
+        &lt;section id=&quot;contacto&quot;&gt;
+            &lt;h2&gt;Contacto&lt;/h2&gt;
+            &lt;form action=&quot;#&quot; method=&quot;get&quot;&gt;
+                &lt;label for=&quot;nombre&quot;&gt;Nombre:&lt;/label&gt;
+                &lt;input type=&quot;text&quot; id=&quot;nombre&quot; name=&quot;nombre&quot;&gt;
+
+                &lt;label for=&quot;mensaje&quot;&gt;Mensaje:&lt;/label&gt;
+                &lt;textarea id=&quot;mensaje&quot; name=&quot;mensaje&quot;&gt;&lt;/textarea&gt;
+
+                &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;Fin de la pagina&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<div class="html-preview">
+  <div class="preview-heading"><span class="preview-dot"></span> Resultado aproximado en el navegador</div>
+  <div class="preview-content">
+
+<pre><code>&lt;header&gt;
+    &lt;h1&gt;Mi pagina web&lt;/h1&gt;
+    &lt;p&gt;Ejemplo de HTML y CSS&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+    &lt;a href=&quot;#inicio&quot;&gt;Inicio&lt;/a&gt;
+    &lt;a href=&quot;#asignaturas&quot;&gt;Asignaturas&lt;/a&gt;
+    &lt;a href=&quot;#contacto&quot;&gt;Contacto&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main id=&quot;inicio&quot;&gt;
+    &lt;section&gt;
+        &lt;h2&gt;Bienvenido&lt;/h2&gt;
+        &lt;p class=&quot;destacado&quot;&gt;Esta pagina separa el contenido HTML del diseño CSS.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id=&quot;asignaturas&quot;&gt;
+        &lt;h2&gt;Asignaturas&lt;/h2&gt;
+        &lt;table&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Asignatura&lt;/th&gt;
+                &lt;th&gt;Horas&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Lenguaje de marcas&lt;/td&gt;
+                &lt;td&gt;4&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Bases de datos&lt;/td&gt;
+                &lt;td&gt;5&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/table&gt;
+    &lt;/section&gt;
+
+    &lt;section id=&quot;contacto&quot;&gt;
+        &lt;h2&gt;Contacto&lt;/h2&gt;
+        &lt;form action=&quot;#&quot; method=&quot;get&quot;&gt;
+            &lt;label for=&quot;nombre&quot;&gt;Nombre:&lt;/label&gt;
+            &lt;input type=&quot;text&quot; id=&quot;nombre&quot; name=&quot;nombre&quot;&gt;
+
+            &lt;label for=&quot;mensaje&quot;&gt;Mensaje:&lt;/label&gt;
+            &lt;textarea id=&quot;mensaje&quot; name=&quot;mensaje&quot;&gt;&lt;/textarea&gt;
+
+            &lt;button type=&quot;submit&quot;&gt;Enviar&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;Fin de la pagina&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+<p></div></p>
+</div>
+
+<h2>Archivo estilos.css</h2>
+<pre><code class="language-css">/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    color: #222;
+    margin: 0;
+}
+
+/* Cabecera */
+header {
+    background-color: #263b59;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Menu */
+nav {
+    background-color: #17283d;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+/* Contenido */
+main {
+    width: 80%;
+    max-width: 900px;
+    margin: 25px auto;
+    background-color: white;
+    padding: 20px;
+}
+
+h2 {
+    color: #263b59;
+    border-bottom: 2px solid #263b59;
+    padding-bottom: 5px;
+}
+
+.destacado {
+    color: #174f8a;
+    font-weight: bold;
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #999;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #263b59;
+    color: white;
+}
+
+/* Formulario */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input, textarea {
+    padding: 8px;
+    border: 1px solid #999;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px;
+    background-color: #263b59;
+    color: white;
+    border: 0;
+    cursor: pointer;
+}
+
+/* Pie */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #ddd;
+}
+
+/* Adaptacion a pantallas pequeñas */
+@media (max-width: 600px) {
+    main {
+        width: auto;
+        margin: 10px;
+    }
+
+    nav a {
+        display: block;
+        margin: 8px;
+    }
+}
+</code></pre>
+<p><strong>Asi quedaria la pagina al abrir <code>index.html</code> (representacion aproximada):</strong></p>
+<box border radius="lg" clip gap={0}>
+  <box background="#263b59" padding={3} theme="dark" align="center" gap={1}>
+    <title color="#FFFFFF" size="xl">Mi pagina web</title>
+    <text color="#FFFFFF">Ejemplo de HTML y CSS</text>
+  </box>
+  <box background="#17283d" padding={2} theme="dark" direction="row" justify="center" gap={4}>
+    <text color="#FFFFFF" weight="semibold">Inicio</text>
+    <text color="#FFFFFF" weight="semibold">Asignaturas</text>
+    <text color="#FFFFFF" weight="semibold">Contacto</text>
+  </box>
+  <box background="#FFFFFF" theme="light" padding={3} gap={3}>
+    <title color="#263b59" size="lg">Bienvenido</title>
+    <text color="#174f8a" weight="semibold">Esta pagina separa el contenido HTML del diseño CSS.</text>
+    <divider color="#263b59"/>
+    <title color="#263b59" size="lg">Asignaturas</title>
+    | Asignatura | Horas |
+    |---|---:|
+    | Lenguaje de marcas | 4 |
+    | Bases de datos | 5 |
+    <divider color="#263b59"/>
+    <title color="#263b59" size="lg">Contacto</title>
+    <text size="sm">Nombre:</text>
+    <box border radius="md" padding={2}>Escribe tu nombre</box>
+    <text size="sm">Mensaje:</text>
+    <box border radius="md" padding={3} minHeight="48px">Escribe tu mensaje</box>
+    <badge color="info">Enviar</badge>
+  </box>
+  <box background="#dddddd" theme="light" padding={3} align="center">
+    Fin de la pagina
+  </box>
+</box>
+
+<p><em>Es una simulacion visual del resultado. El navegador puede mostrar pequeños detalles diferentes.</em></p>
+<p><strong>Como se conectan:</strong> la etiqueta <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code> carga el archivo CSS externo. Si ambos archivos estan en la misma carpeta, esa ruta funciona. Cambiar el CSS modifica la presentacion sin tener que reescribir el contenido HTML.</p>
+<hr />
+<h1>11. Trucos y errores tipicos de examen</h1>
+<ol>
+<li>Confundir <code>class</code> con <code>id</code>: una clase se puede repetir y se selecciona con <code>.clase</code>; un ID identifica un elemento y se selecciona con <code>#id</code>.</li>
+<li>Confundir <code>name</code> con <code>id</code> en formularios: <code>name</code> es la clave enviada al servidor; <code>id</code> identifica el elemento y permite asociar un <code>label</code>.</li>
+<li>Olvidar que los <code>radio</code> de un mismo grupo deben compartir <code>name</code> para ser excluyentes.</li>
+<li>Usar <code>checkbox</code> cuando se quiere elegir solo una opcion; para una unica opcion entre varias se suele usar <code>radio</code>.</li>
+<li>Olvidar <code>enctype=&quot;multipart/form-data&quot;</code> al crear un formulario que sube archivos.</li>
+<li>Creer que <code>password</code> cifra la contraseña: solo oculta visualmente los caracteres.</li>
+<li>Pensar que <code>hidden</code> es seguro: el usuario puede inspeccionar el codigo y modificarlo.</li>
+<li>Confundir <code>colspan</code> y <code>rowspan</code>: <code>colspan</code> combina columnas y <code>rowspan</code> combina filas.</li>
+<li>Olvidar cerrar etiquetas o anidarlas en orden incorrecto.</li>
+<li>Poner CSS dentro del <code>body</code> sin necesidad: normalmente se enlaza una hoja externa desde <code>head</code>.</li>
+<li>Confundir <code>text-align: center</code> con centrar una caja: centra el texto/contenido en linea; para una caja con ancho se puede usar <code>margin: 0 auto</code>.</li>
+<li>Olvidar el punto en las clases CSS (<code>.aviso</code>) o la almohadilla en los ID (<code>#cabecera</code>).</li>
+<li>Creer que <code>GET</code> oculta los datos: los muestra en la URL. No se deben enviar contraseñas mediante GET.</li>
+<li>Olvidar que <code>th</code> es una celda de encabezado y <code>td</code> una celda normal.</li>
+<li>Usar tablas para maquetar toda la pagina: las tablas deben representar datos tabulares; para el diseño se usa CSS.</li>
+</ol>
+</main>
+</body>
+</html>
