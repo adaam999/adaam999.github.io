@@ -1,7 +1,7 @@
 body {
     background-image: url("../images/fondo.jpg"); 
+    background-size: cover;
 }
-
 h1 {
     background-color: blueviolet;
     color: white;
@@ -13,6 +13,9 @@ img {
     border: 10px solid black;
     border-radius: 10px;
     box-shadow: 10px 10px 5px grey;
+    height: 600px;
+    width: 600px;
+
 }
 #content{
         text-align: center;
